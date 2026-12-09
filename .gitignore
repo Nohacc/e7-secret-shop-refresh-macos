@@ -1,0 +1,26 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Virtual environments
+.venv/
+venv/
+
+# PyInstaller build outputs & release archives
+build/
+dist/
+*.manifest
+*.dmg
+*.zip
+
+# Local runtime history, logs, and user settings
+ShopRefreshHistory/
+settings.json
+*.log
+test/

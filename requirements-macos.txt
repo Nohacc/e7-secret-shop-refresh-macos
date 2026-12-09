@@ -1,0 +1,9 @@
+PySide6-Essentials>=6.7.0
+opencv-python>=4.9.0
+numpy>=1.26.0
+pillow>=10.0.0
+pyautogui>=0.9.54
+mss>=9.0.1
+pyobjc-framework-Quartz>=10.0
+pyobjc-framework-Cocoa>=10.0
+pyobjc-framework-ApplicationServices>=10.0
