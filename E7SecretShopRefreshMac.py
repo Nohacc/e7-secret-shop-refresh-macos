@@ -376,24 +376,14 @@ QSpinBox::down-button:pressed, QDoubleSpinBox::down-button:pressed {
     background-color: #2563EB;
 }
 QSpinBox::up-arrow, QDoubleSpinBox::up-arrow {
-    width: 0px;
-    height: 0px;
-    border-left: 4px solid transparent;
-    border-right: 4px solid transparent;
-    border-bottom: 5px solid #E2E8F0;
+    image: url("__ARROW_UP__");
+    width: 10px;
+    height: 10px;
 }
 QSpinBox::down-arrow, QDoubleSpinBox::down-arrow {
-    width: 0px;
-    height: 0px;
-    border-left: 4px solid transparent;
-    border-right: 4px solid transparent;
-    border-top: 5px solid #E2E8F0;
-}
-QSpinBox::up-arrow:disabled, QDoubleSpinBox::up-arrow:disabled {
-    border-bottom-color: #475569;
-}
-QSpinBox::down-arrow:disabled, QDoubleSpinBox::down-arrow:disabled {
-    border-top-color: #475569;
+    image: url("__ARROW_DOWN__");
+    width: 10px;
+    height: 10px;
 }
 QScrollBar:vertical {
     background: transparent;
@@ -2212,10 +2202,16 @@ class E7MacWindow(QMainWindow):
         super().closeEvent(event)
 
 
+def _build_qss() -> str:
+    up_url = os.path.join(BASE_DIR, "mac_assets", "arrow_up.png").replace("\\", "/")
+    dn_url = os.path.join(BASE_DIR, "mac_assets", "arrow_down.png").replace("\\", "/")
+    return GLOBAL_QSS.replace("__ARROW_UP__", up_url).replace("__ARROW_DOWN__", dn_url)
+
+
 def main() -> None:
     app = QApplication(sys.argv)
     app.setApplicationName("E7 Secret Shop Refresh")
-    app.setStyleSheet(GLOBAL_QSS)
+    app.setStyleSheet(_build_qss())
     icon_path = os.path.join(BASE_DIR, "mac_assets", "app_icon.png")
     if os.path.isfile(icon_path):
         app.setWindowIcon(QIcon(icon_path))
