@@ -174,7 +174,7 @@ class ItemSelectCard(QFrame):
         self._accent = accent_hex
         self._tint = tint_rgba
         self.setCursor(Qt.PointingHandCursor)
-        self.setFixedHeight(66)
+        self.setFixedHeight(62)
 
         root = QHBoxLayout(self)
         root.setContentsMargins(10, 8, 12, 8)
@@ -302,6 +302,7 @@ QLabel#SectionTitle {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.6px;
+    padding-left: 4px;
 }
 QFrame#PanelCard {
     background-color: #22252E;
@@ -637,8 +638,8 @@ class E7MacWindow(QMainWindow):
         self._loading_ui: bool = True
         self._dry_running: bool = False
 
-        self.resize(940, 780)
-        self.setMinimumSize(880, 745)
+        self.resize(940, 810)
+        self.setMinimumSize(880, 790)
 
         self.engine = ShopRefreshEngine(
             base_dir=BASE_DIR,
@@ -858,11 +859,11 @@ class E7MacWindow(QMainWindow):
         # Left card: Skystone Budget (+ quick presets), Gold Cap, Max Duration
         left_card = QFrame()
         left_card.setObjectName("PanelCard")
-        left_card.setFixedHeight(204)
+        left_card.setFixedHeight(186)
         left_card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         ll = QVBoxLayout(left_card)
-        ll.setContentsMargins(16, 12, 16, 12)
-        ll.setSpacing(10)
+        ll.setContentsMargins(16, 10, 16, 10)
+        ll.setSpacing(8)
 
         # Budget row
         r_bud = QHBoxLayout()
@@ -952,11 +953,11 @@ class E7MacWindow(QMainWindow):
         # Right card: Speed, Early-stop Targets (1 clean row), 3 Toggles
         right_card = QFrame()
         right_card.setObjectName("PanelCard")
-        right_card.setFixedHeight(204)
+        right_card.setFixedHeight(186)
         right_card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         rl = QVBoxLayout(right_card)
-        rl.setContentsMargins(16, 12, 16, 12)
-        rl.setSpacing(10)
+        rl.setContentsMargins(16, 10, 16, 10)
+        rl.setSpacing(8)
 
         # Speed segmented control
         r_spd = QHBoxLayout()
@@ -1065,7 +1066,7 @@ class E7MacWindow(QMainWindow):
         lay.addLayout(cfg_row)
 
         # --- LIVE STATS ---
-        lay.addSpacing(4)
+        lay.addSpacing(6)
         self.sec_stat_lbl = QLabel()
         self.sec_stat_lbl.setObjectName("SectionTitle")
         lay.addWidget(self.sec_stat_lbl)
@@ -1124,7 +1125,7 @@ class E7MacWindow(QMainWindow):
         self.log_console = QPlainTextEdit()
         self.log_console.setObjectName("LogConsole")
         self.log_console.setReadOnly(True)
-        self.log_console.setMinimumHeight(72)
+        self.log_console.setMinimumHeight(64)
         self.log_console.setMaximumHeight(130)
         lay.addWidget(self.log_console, 1)
 
@@ -1365,11 +1366,11 @@ class E7MacWindow(QMainWindow):
     def _add_stat_card(self, parent_layout: QHBoxLayout, title: str, init_val: str) -> tuple[QLabel, QLabel]:
         card = QFrame()
         card.setObjectName("StatCard")
-        card.setFixedHeight(56)
+        card.setFixedHeight(52)
         card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         cl = QVBoxLayout(card)
-        cl.setContentsMargins(14, 8, 14, 8)
-        cl.setSpacing(3)
+        cl.setContentsMargins(14, 7, 14, 7)
+        cl.setSpacing(2)
         t_lbl = QLabel(title)
         t_lbl.setStyleSheet("color: #8B93A5; font-size: 11px; font-weight: 500;")
         v_lbl = QLabel(init_val)
@@ -1382,10 +1383,10 @@ class E7MacWindow(QMainWindow):
     def _add_ss_stat_card(self, parent_layout: QHBoxLayout) -> tuple[QLabel, QLabel, QProgressBar]:
         card = QFrame()
         card.setObjectName("StatCard")
-        card.setFixedHeight(56)
+        card.setFixedHeight(52)
         card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         cl = QVBoxLayout(card)
-        cl.setContentsMargins(14, 8, 14, 8)
+        cl.setContentsMargins(14, 7, 14, 7)
         cl.setSpacing(6)
         top = QHBoxLayout()
         t_lbl = QLabel()
@@ -1409,11 +1410,11 @@ class E7MacWindow(QMainWindow):
     ) -> tuple[QLabel, QLabel, QLabel]:
         card = QFrame()
         card.setObjectName("StatCard")
-        card.setFixedHeight(58)
+        card.setFixedHeight(54)
         card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         cl = QVBoxLayout(card)
-        cl.setContentsMargins(14, 8, 14, 8)
-        cl.setSpacing(3)
+        cl.setContentsMargins(14, 7, 14, 7)
+        cl.setSpacing(2)
 
         top = QHBoxLayout()
         top.setSpacing(6)
