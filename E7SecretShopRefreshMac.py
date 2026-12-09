@@ -347,6 +347,70 @@ QLineEdit, QSpinBox, QDoubleSpinBox {
     min-height: 22px;
     font-weight: 600;
 }
+QSpinBox, QDoubleSpinBox {
+    padding: 3px 26px 3px 8px;
+}
+QSpinBox::up-button, QDoubleSpinBox::up-button {
+    subcontrol-origin: border;
+    subcontrol-position: top right;
+    width: 22px;
+    background-color: #252934;
+    border-left: 1px solid #353A48;
+    border-bottom: 1px solid #2D3240;
+    border-top-right-radius: 6px;
+}
+QSpinBox::down-button, QDoubleSpinBox::down-button {
+    subcontrol-origin: border;
+    subcontrol-position: bottom right;
+    width: 22px;
+    background-color: #252934;
+    border-left: 1px solid #353A48;
+    border-bottom-right-radius: 6px;
+}
+QSpinBox::up-button:hover, QDoubleSpinBox::up-button:hover,
+QSpinBox::down-button:hover, QDoubleSpinBox::down-button:hover {
+    background-color: #363D4E;
+}
+QSpinBox::up-button:pressed, QDoubleSpinBox::up-button:pressed,
+QSpinBox::down-button:pressed, QDoubleSpinBox::down-button:pressed {
+    background-color: #2563EB;
+}
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow {
+    width: 0px;
+    height: 0px;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 5px solid #E2E8F0;
+}
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow {
+    width: 0px;
+    height: 0px;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid #E2E8F0;
+}
+QSpinBox::up-arrow:disabled, QDoubleSpinBox::up-arrow:disabled {
+    border-bottom-color: #475569;
+}
+QSpinBox::down-arrow:disabled, QDoubleSpinBox::down-arrow:disabled {
+    border-top-color: #475569;
+}
+QScrollBar:vertical {
+    background: transparent;
+    width: 8px;
+    margin: 2px 0;
+}
+QScrollBar::handle:vertical {
+    background: #3A4050;
+    border-radius: 4px;
+    min-height: 28px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #525B70;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
 QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus {
     border-color: #38BDF8;
 }
@@ -865,7 +929,7 @@ class E7MacWindow(QMainWindow):
         self.gold_limit_spin.setRange(0.0, 999.0)
         self.gold_limit_spin.setDecimals(1)
         self.gold_limit_spin.setSingleStep(1.0)
-        self.gold_limit_spin.setFixedSize(84, 30)
+        self.gold_limit_spin.setFixedSize(96, 30)
         self.gold_limit_spin.setAlignment(Qt.AlignRight)
         self.gold_limit_spin.valueChanged.connect(self._persist_settings)
         r_gold.addWidget(self.gold_limit_spin)
@@ -950,7 +1014,7 @@ class E7MacWindow(QMainWindow):
         self.target_cov_spin = QSpinBox()
         self.target_cov_spin.setRange(0, 5000)
         self.target_cov_spin.setSingleStep(5)
-        self.target_cov_spin.setFixedSize(72, 28)
+        self.target_cov_spin.setFixedSize(84, 30)
         self.target_cov_spin.setAlignment(Qt.AlignRight)
         self.target_cov_spin.valueChanged.connect(self._persist_settings)
         r_tgt.addWidget(self.target_cov_spin)
@@ -963,7 +1027,7 @@ class E7MacWindow(QMainWindow):
         self.target_mys_spin = QSpinBox()
         self.target_mys_spin.setRange(0, 20000)
         self.target_mys_spin.setSingleStep(50)
-        self.target_mys_spin.setFixedSize(76, 28)
+        self.target_mys_spin.setFixedSize(88, 30)
         self.target_mys_spin.setAlignment(Qt.AlignRight)
         self.target_mys_spin.valueChanged.connect(self._persist_settings)
         r_tgt.addWidget(self.target_mys_spin)
@@ -1011,6 +1075,7 @@ class E7MacWindow(QMainWindow):
         lay.addLayout(cfg_row)
 
         # --- LIVE STATS ---
+        lay.addSpacing(4)
         self.sec_stat_lbl = QLabel()
         self.sec_stat_lbl.setObjectName("SectionTitle")
         lay.addWidget(self.sec_stat_lbl)
@@ -1081,15 +1146,15 @@ class E7MacWindow(QMainWindow):
         inner = QWidget()
         inner.setStyleSheet("background: transparent;")
         lay = QVBoxLayout(inner)
-        lay.setContentsMargins(0, 6, 4, 6)
-        lay.setSpacing(12)
+        lay.setContentsMargins(0, 4, 6, 4)
+        lay.setSpacing(10)
 
         # Card 1: Vision & Click Spread (moved from main page for cleaner UX)
         card_v = QFrame()
         card_v.setObjectName("PanelCard")
         vl = QVBoxLayout(card_v)
-        vl.setContentsMargins(18, 14, 18, 14)
-        vl.setSpacing(10)
+        vl.setContentsMargins(16, 12, 16, 12)
+        vl.setSpacing(8)
 
         self.adv_vision_hdr = QLabel()
         self.adv_vision_hdr.setStyleSheet("font-size: 13.5px; font-weight: 700; color: #38BDF8;")
@@ -1138,7 +1203,7 @@ class E7MacWindow(QMainWindow):
         self.thresh_spin.setSingleStep(0.01)
         self.thresh_spin.setDecimals(2)
         self.thresh_spin.setValue(0.72)
-        self.thresh_spin.setFixedWidth(80)
+        self.thresh_spin.setFixedSize(96, 30)
         self.thresh_spin.valueChanged.connect(self._persist_settings)
         r_thr.addWidget(self.thresh_spin)
         vl.addLayout(r_thr)
@@ -1151,7 +1216,7 @@ class E7MacWindow(QMainWindow):
         self.sp_min_sep.setRange(5, 45)
         self.sp_min_sep.setValue(22)
         self.sp_min_sep.setSuffix("%")
-        self.sp_min_sep.setFixedWidth(80)
+        self.sp_min_sep.setFixedSize(96, 30)
         self.sp_min_sep.valueChanged.connect(self._persist_settings)
         r_sep.addWidget(self.sp_min_sep)
         vl.addLayout(r_sep)
@@ -1162,8 +1227,8 @@ class E7MacWindow(QMainWindow):
         card_b = QFrame()
         card_b.setObjectName("PanelCard")
         bl = QVBoxLayout(card_b)
-        bl.setContentsMargins(18, 14, 18, 14)
-        bl.setSpacing(10)
+        bl.setContentsMargins(16, 12, 16, 12)
+        bl.setSpacing(8)
 
         self.adv_breaks_hdr = QLabel()
         self.adv_breaks_hdr.setStyleSheet("font-size: 13.5px; font-weight: 700; color: #38BDF8;")
@@ -1185,8 +1250,8 @@ class E7MacWindow(QMainWindow):
         card_m = QFrame()
         card_m.setObjectName("PanelCard")
         ml = QVBoxLayout(card_m)
-        ml.setContentsMargins(18, 14, 18, 14)
-        ml.setSpacing(10)
+        ml.setContentsMargins(16, 12, 16, 12)
+        ml.setSpacing(8)
 
         self.adv_misc_hdr = QLabel()
         self.adv_misc_hdr.setStyleSheet("font-size: 13.5px; font-weight: 700; color: #38BDF8;")
@@ -1390,12 +1455,12 @@ class E7MacWindow(QMainWindow):
         s1 = QSpinBox()
         s1.setRange(lo_lim, hi_lim)
         s1.setValue(lo_val)
-        s1.setFixedWidth(72)
+        s1.setFixedSize(92, 30)
         s1.valueChanged.connect(self._persist_settings)
         s2 = QSpinBox()
         s2.setRange(lo_lim, hi_lim)
         s2.setValue(hi_val)
-        s2.setFixedWidth(72)
+        s2.setFixedSize(92, 30)
         s2.valueChanged.connect(self._persist_settings)
         r.addWidget(s1)
         r.addWidget(QLabel("–"))
@@ -1415,7 +1480,7 @@ class E7MacWindow(QMainWindow):
         s1.setDecimals(1)
         s1.setSingleStep(0.5)
         s1.setValue(lo_val)
-        s1.setFixedWidth(72)
+        s1.setFixedSize(92, 30)
         s1.valueChanged.connect(self._persist_settings)
         s2 = QDoubleSpinBox()
         s2.setLocale(QLocale.c())
@@ -1423,7 +1488,7 @@ class E7MacWindow(QMainWindow):
         s2.setDecimals(1)
         s2.setSingleStep(0.5)
         s2.setValue(hi_val)
-        s2.setFixedWidth(72)
+        s2.setFixedSize(92, 30)
         s2.valueChanged.connect(self._persist_settings)
         r.addWidget(s1)
         r.addWidget(QLabel("–"))
