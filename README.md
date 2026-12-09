@@ -94,6 +94,14 @@ The standalone bundle is created at `dist/E7 Secret Shop Refresh.app`. You can d
 
 ---
 
+## Feedback & Contributions
+
+This project was built with **Antigravity**. If you have any suggestions, feature requests, or bug reports, please open an [Issue](https://github.com/Nohacc/e7-secret-shop-refresh-macos/issues) or submit a Pull Request — I will review and fix them!
+
+*Dự án này do **Antigravity** thực hiện. Nếu bạn có đề xuất tính năng hoặc phát hiện lỗi, hãy góp ý và báo lỗi qua mục [Issues](https://github.com/Nohacc/e7-secret-shop-refresh-macos/issues) hoặc Pull Request, mình sẽ xem xét và sửa lại!*
+
+---
+
 ## Disclaimer
 
 This project is intended for educational and personal convenience purposes. Automation tools may violate the Terms of Service of Epic Seven — use at your own discretion.
@@ -101,5 +109,5 @@ This project is intended for educational and personal convenience purposes. Auto
 ## Credits & License
 
 - Inspired by and originally derived from [Solunium/Epic-Seven-E7-Secret-Shop-Refresh](https://github.com/Solunium/Epic-Seven-E7-Secret-Shop-Refresh) (based on `sya1999`'s Windows tool).
-- Rebuilt for macOS with a native PySide6 UI, Quartz/AppKit window management, anti-ban humanization, and safety guards.
+- Built with **Antigravity** for macOS (native PySide6 UI, Quartz/AppKit window management, anti-ban humanization, and safety guards).
 - Licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
