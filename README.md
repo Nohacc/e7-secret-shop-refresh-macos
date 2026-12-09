@@ -72,14 +72,22 @@ python E7SecretShopRefreshMac.py
 ### Option 2: Build a Standalone macOS `.app`
 
 ```bash
-chmod +x scripts/build_macos.sh
-./scripts/build_macos.sh
+chmod +x scripts/create_local_cert.sh scripts/build_macos.sh
+
+# (Optional, recommended once) Create a local self-signed certificate so macOS
+# remembers Screen Recording & Accessibility permissions across future rebuilds:
+./scripts/create_local_cert.sh
+
+# Build (add --install to copy directly into /Applications):
+./scripts/build_macos.sh --install
 ```
 
-The standalone bundle is created at `dist/E7 Secret Shop Refresh.app`. You can drag it into `/Applications`.
+The standalone bundle is created at `dist/E7 Secret Shop Refresh.app` (and installed to `/Applications` when using `--install`).
 
 > When running as a packaged `.app`, settings, logs, and CSV history are stored at:
 > `~/Library/Application Support/E7SecretShopRefresh/`
+>
+> **Tip for developers / frequent updates:** Running via `./run_mac.command` (Option 1) attaches macOS permissions to Terminal, or creating the local certificate once (`./scripts/create_local_cert.sh`) keeps permissions intact every time you rebuild `.app`.
 
 ---
 
