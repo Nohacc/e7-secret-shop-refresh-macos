@@ -40,6 +40,7 @@ from PySide6.QtWidgets import (
     QProgressBar,
     QPushButton,
     QScrollArea,
+    QSizePolicy,
     QSlider,
     QSpinBox,
     QStackedWidget,
@@ -343,6 +344,7 @@ QLineEdit, QSpinBox, QDoubleSpinBox {
     border: 1px solid #353A48;
     border-radius: 7px;
     padding: 4px 8px;
+    min-height: 22px;
     font-weight: 600;
 }
 QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus {
@@ -387,7 +389,8 @@ QPushButton#PresetChip {
     color: #CBD5E1;
     border: 1px solid #333846;
     border-radius: 6px;
-    padding: 3px 8px;
+    padding: 4px 8px;
+    min-height: 20px;
     font-size: 11px;
     font-weight: 600;
 }
@@ -435,8 +438,9 @@ QPushButton#SegBtn {
     border: none;
     border-radius: 6px;
     padding: 4px 10px;
+    min-height: 20px;
     font-weight: 600;
-    font-size: 11px;
+    font-size: 11.5px;
 }
 QPushButton#SegBtn:hover {
     color: #E2E8F0;
@@ -579,8 +583,8 @@ class E7MacWindow(QMainWindow):
         self._loading_ui: bool = True
         self._dry_running: bool = False
 
-        self.resize(840, 810)
-        self.setMinimumSize(780, 740)
+        self.resize(940, 880)
+        self.setMinimumSize(880, 820)
 
         self.engine = ShopRefreshEngine(
             base_dir=BASE_DIR,
@@ -631,8 +635,8 @@ class E7MacWindow(QMainWindow):
         self.setCentralWidget(central)
 
         main_lay = QVBoxLayout(central)
-        main_lay.setContentsMargins(20, 16, 20, 14)
-        main_lay.setSpacing(10)
+        main_lay.setContentsMargins(22, 18, 22, 16)
+        main_lay.setSpacing(12)
 
         # 1. Header bar
         header = QHBoxLayout()
@@ -747,8 +751,8 @@ class E7MacWindow(QMainWindow):
     def _build_main_page(self) -> QWidget:
         page = QWidget()
         lay = QVBoxLayout(page)
-        lay.setContentsMargins(0, 2, 0, 0)
-        lay.setSpacing(10)
+        lay.setContentsMargins(0, 4, 0, 0)
+        lay.setSpacing(12)
 
         # --- ITEMS ---
         self.sec_items_lbl = QLabel()
@@ -795,45 +799,48 @@ class E7MacWindow(QMainWindow):
         lay.addWidget(self.sec_cfg_lbl)
 
         cfg_row = QHBoxLayout()
-        cfg_row.setSpacing(10)
+        cfg_row.setSpacing(12)
 
         # Left card: Skystone Budget (+ quick presets), Gold Cap, Max Duration
         left_card = QFrame()
         left_card.setObjectName("PanelCard")
+        left_card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Minimum)
         ll = QVBoxLayout(left_card)
-        ll.setContentsMargins(14, 12, 14, 12)
-        ll.setSpacing(9)
+        ll.setContentsMargins(16, 14, 16, 14)
+        ll.setSpacing(12)
 
         # Budget row
         r_bud = QHBoxLayout()
+        r_bud.setSpacing(8)
         bud_txt = QVBoxLayout()
-        bud_txt.setSpacing(1)
+        bud_txt.setSpacing(3)
         self.lbl_budget = QLabel()
         self.lbl_budget.setStyleSheet("font-weight: 600; color: #F1F5F9;")
         self.budget_hint_lbl = QLabel()
-        self.budget_hint_lbl.setStyleSheet("color: #8B93A5; font-size: 10.5px;")
+        self.budget_hint_lbl.setStyleSheet("color: #8B93A5; font-size: 11px;")
         bud_txt.addWidget(self.lbl_budget)
         bud_txt.addWidget(self.budget_hint_lbl)
         r_bud.addLayout(bud_txt, 1)
 
         self.budget_edit = QLineEdit("300")
-        self.budget_edit.setFixedWidth(74)
+        self.budget_edit.setFixedSize(82, 30)
         self.budget_edit.setAlignment(Qt.AlignRight)
         self.budget_edit.textChanged.connect(self._update_budget_hint)
         self.budget_edit.editingFinished.connect(self._on_budget_commit)
         r_bud.addWidget(self.budget_edit)
         ss_unit = QLabel("SS")
-        ss_unit.setStyleSheet("color: #94A3B8; font-weight: 600; min-width: 34px;")
+        ss_unit.setStyleSheet("color: #94A3B8; font-weight: 600; min-width: 46px;")
         r_bud.addWidget(ss_unit)
         ll.addLayout(r_bud)
 
         # Quick preset chips for Skystone budget
         preset_row = QHBoxLayout()
-        preset_row.setSpacing(5)
+        preset_row.setSpacing(6)
         self._preset_btns: List[QPushButton] = []
         for label, val in [("150", 150), ("300", 300), ("900", 900), ("3,000", 3000), ("∞", 0)]:
             chip = QPushButton(label)
             chip.setObjectName("PresetChip")
+            chip.setFixedHeight(28)
             chip.setCursor(Qt.PointingHandCursor)
             chip.clicked.connect(lambda _=False, v=val: self._apply_budget_preset(v))
             preset_row.addWidget(chip, 1)
@@ -843,12 +850,13 @@ class E7MacWindow(QMainWindow):
 
         # Gold limit row
         r_gold = QHBoxLayout()
+        r_gold.setSpacing(8)
         gold_txt = QVBoxLayout()
-        gold_txt.setSpacing(1)
+        gold_txt.setSpacing(3)
         self.lbl_gold_limit = QLabel()
         self.lbl_gold_limit.setStyleSheet("font-weight: 600; color: #F1F5F9;")
         self.lbl_gold_hint = QLabel()
-        self.lbl_gold_hint.setStyleSheet("color: #8B93A5; font-size: 10.5px;")
+        self.lbl_gold_hint.setStyleSheet("color: #8B93A5; font-size: 11px;")
         gold_txt.addWidget(self.lbl_gold_limit)
         gold_txt.addWidget(self.lbl_gold_hint)
         r_gold.addLayout(gold_txt, 1)
@@ -858,34 +866,35 @@ class E7MacWindow(QMainWindow):
         self.gold_limit_spin.setRange(0.0, 999.0)
         self.gold_limit_spin.setDecimals(1)
         self.gold_limit_spin.setSingleStep(1.0)
-        self.gold_limit_spin.setFixedWidth(74)
+        self.gold_limit_spin.setFixedSize(82, 30)
         self.gold_limit_spin.setAlignment(Qt.AlignRight)
         self.gold_limit_spin.valueChanged.connect(self._persist_settings)
         r_gold.addWidget(self.gold_limit_spin)
         self.lbl_gold_unit = QLabel()
-        self.lbl_gold_unit.setStyleSheet("color: #94A3B8; font-size: 11px; min-width: 44px;")
+        self.lbl_gold_unit.setStyleSheet("color: #94A3B8; font-size: 11px; min-width: 46px;")
         r_gold.addWidget(self.lbl_gold_unit)
         ll.addLayout(r_gold)
 
         # Max duration row
         r_dur = QHBoxLayout()
+        r_dur.setSpacing(8)
         dur_txt = QVBoxLayout()
-        dur_txt.setSpacing(1)
+        dur_txt.setSpacing(3)
         self.lbl_max_dur = QLabel()
         self.lbl_max_dur.setStyleSheet("font-weight: 600; color: #F1F5F9;")
         self.lbl_dur_hint = QLabel()
-        self.lbl_dur_hint.setStyleSheet("color: #8B93A5; font-size: 10.5px;")
+        self.lbl_dur_hint.setStyleSheet("color: #8B93A5; font-size: 11px;")
         dur_txt.addWidget(self.lbl_max_dur)
         dur_txt.addWidget(self.lbl_dur_hint)
         r_dur.addLayout(dur_txt, 1)
 
         self.max_min_edit = QLineEdit("30")
-        self.max_min_edit.setFixedWidth(74)
+        self.max_min_edit.setFixedSize(82, 30)
         self.max_min_edit.setAlignment(Qt.AlignRight)
         self.max_min_edit.editingFinished.connect(self._persist_settings)
         r_dur.addWidget(self.max_min_edit)
         self.lbl_min_unit = QLabel()
-        self.lbl_min_unit.setStyleSheet("color: #94A3B8; min-width: 44px;")
+        self.lbl_min_unit.setStyleSheet("color: #94A3B8; min-width: 46px;")
         r_dur.addWidget(self.lbl_min_unit)
         ll.addLayout(r_dur)
 
@@ -894,21 +903,24 @@ class E7MacWindow(QMainWindow):
         # Right card: Speed, Early-stop Targets, Toggles
         right_card = QFrame()
         right_card.setObjectName("PanelCard")
+        right_card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Minimum)
         rl = QVBoxLayout(right_card)
-        rl.setContentsMargins(14, 12, 14, 12)
-        rl.setSpacing(9)
+        rl.setContentsMargins(16, 14, 16, 14)
+        rl.setSpacing(12)
 
         # Speed segmented control
         r_spd = QHBoxLayout()
+        r_spd.setSpacing(10)
         self.lbl_speed = QLabel()
         self.lbl_speed.setStyleSheet("font-weight: 600; color: #F1F5F9;")
         r_spd.addWidget(self.lbl_speed)
         r_spd.addStretch()
 
         seg_box = QFrame()
+        seg_box.setFixedHeight(34)
         seg_box.setStyleSheet("QFrame { background-color: #171A21; border: 1px solid #323643; border-radius: 8px; }")
         seg_lay = QHBoxLayout(seg_box)
-        seg_lay.setContentsMargins(2, 2, 2, 2)
+        seg_lay.setContentsMargins(3, 3, 3, 3)
         seg_lay.setSpacing(2)
         self.speed_group = QButtonGroup(self)
         self.speed_group.setExclusive(True)
@@ -916,6 +928,7 @@ class E7MacWindow(QMainWindow):
         for i in range(3):
             b = QPushButton()
             b.setObjectName("SegBtn")
+            b.setFixedHeight(26)
             b.setCheckable(True)
             b.setCursor(Qt.PointingHandCursor)
             if i == 1:
@@ -927,35 +940,43 @@ class E7MacWindow(QMainWindow):
         r_spd.addWidget(seg_box)
         rl.addLayout(r_spd)
 
-        # Early stop item targets
-        r_tgt = QHBoxLayout()
-        r_tgt.setSpacing(6)
+        # Early stop item targets (2-row clean layout so spinboxes never squeeze)
+        tgt_wrap = QVBoxLayout()
+        tgt_wrap.setSpacing(6)
         self.lbl_targets = QLabel()
         self.lbl_targets.setStyleSheet("font-weight: 600; color: #F1F5F9;")
-        r_tgt.addWidget(self.lbl_targets, 1)
+        tgt_wrap.addWidget(self.lbl_targets)
 
-        lbl_tc = QLabel("Cov")
-        lbl_tc.setStyleSheet("color: #38BDF8; font-weight: 700; font-size: 11px;")
+        r_tgt = QHBoxLayout()
+        r_tgt.setSpacing(8)
+        lbl_tc = QLabel("Covenant ≥")
+        lbl_tc.setStyleSheet("color: #38BDF8; font-weight: 600; font-size: 11.5px;")
         r_tgt.addWidget(lbl_tc)
         self.target_cov_spin = QSpinBox()
         self.target_cov_spin.setRange(0, 5000)
         self.target_cov_spin.setSingleStep(5)
-        self.target_cov_spin.setFixedWidth(64)
+        self.target_cov_spin.setFixedSize(82, 30)
+        self.target_cov_spin.setAlignment(Qt.AlignRight)
         self.target_cov_spin.valueChanged.connect(self._persist_settings)
         r_tgt.addWidget(self.target_cov_spin)
 
-        lbl_tm = QLabel("Mys")
-        lbl_tm.setStyleSheet("color: #C084FC; font-weight: 700; font-size: 11px;")
+        r_tgt.addSpacing(10)
+
+        lbl_tm = QLabel("Mystic ≥")
+        lbl_tm.setStyleSheet("color: #C084FC; font-weight: 600; font-size: 11.5px;")
         r_tgt.addWidget(lbl_tm)
         self.target_mys_spin = QSpinBox()
         self.target_mys_spin.setRange(0, 20000)
         self.target_mys_spin.setSingleStep(50)
-        self.target_mys_spin.setFixedWidth(68)
+        self.target_mys_spin.setFixedSize(86, 30)
+        self.target_mys_spin.setAlignment(Qt.AlignRight)
         self.target_mys_spin.valueChanged.connect(self._persist_settings)
         r_tgt.addWidget(self.target_mys_spin)
-        rl.addLayout(r_tgt)
+        r_tgt.addStretch()
+        tgt_wrap.addLayout(r_tgt)
+        rl.addLayout(tgt_wrap)
 
-        # Clean toggles
+        # Clean toggles with generous spacing
         r_caf = QHBoxLayout()
         self.lbl_keep_awake = QLabel()
         self.lbl_keep_awake.setStyleSheet("font-weight: 500; color: #E2E8F0;")
@@ -1054,8 +1075,8 @@ class E7MacWindow(QMainWindow):
         self.log_console = QPlainTextEdit()
         self.log_console.setObjectName("LogConsole")
         self.log_console.setReadOnly(True)
-        self.log_console.setMinimumHeight(92)
-        self.log_console.setMaximumHeight(140)
+        self.log_console.setMinimumHeight(82)
+        self.log_console.setMaximumHeight(135)
         lay.addWidget(self.log_console, 1)
 
         return page
@@ -1295,9 +1316,11 @@ class E7MacWindow(QMainWindow):
     def _add_stat_card(self, parent_layout: QHBoxLayout, title: str, init_val: str) -> tuple[QLabel, QLabel]:
         card = QFrame()
         card.setObjectName("StatCard")
+        card.setMinimumHeight(60)
+        card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         cl = QVBoxLayout(card)
-        cl.setContentsMargins(12, 8, 12, 8)
-        cl.setSpacing(3)
+        cl.setContentsMargins(14, 10, 14, 10)
+        cl.setSpacing(4)
         t_lbl = QLabel(title)
         t_lbl.setStyleSheet("color: #8B93A5; font-size: 11px; font-weight: 500;")
         v_lbl = QLabel(init_val)
@@ -1310,9 +1333,11 @@ class E7MacWindow(QMainWindow):
     def _add_ss_stat_card(self, parent_layout: QHBoxLayout) -> tuple[QLabel, QLabel, QProgressBar]:
         card = QFrame()
         card.setObjectName("StatCard")
+        card.setMinimumHeight(60)
+        card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         cl = QVBoxLayout(card)
-        cl.setContentsMargins(12, 8, 12, 8)
-        cl.setSpacing(5)
+        cl.setContentsMargins(14, 10, 14, 10)
+        cl.setSpacing(7)
         top = QHBoxLayout()
         t_lbl = QLabel()
         t_lbl.setStyleSheet("color: #8B93A5; font-size: 11px; font-weight: 500;")
@@ -1335,9 +1360,11 @@ class E7MacWindow(QMainWindow):
     ) -> tuple[QLabel, QLabel, QLabel]:
         card = QFrame()
         card.setObjectName("StatCard")
+        card.setMinimumHeight(64)
+        card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         cl = QVBoxLayout(card)
-        cl.setContentsMargins(12, 8, 12, 8)
-        cl.setSpacing(3)
+        cl.setContentsMargins(14, 10, 14, 10)
+        cl.setSpacing(4)
 
         top = QHBoxLayout()
         top.setSpacing(6)
