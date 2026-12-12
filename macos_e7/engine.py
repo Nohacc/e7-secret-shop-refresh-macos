@@ -331,27 +331,35 @@ class ShopRefreshEngine:
                 return frame
 
         if analysis.state == "lobby":
-            lobby_box_px = analysis.lobby_shop_box or self.vision.get_fallback_box(
-                frame.content_bgr, "lobby_shop"
-            )
-            lobby_box_scr = frame.content_box_to_screen_box(lobby_box_px)
-            self._log("🏪 Đang ở Lobby — tự động bấm vào Secret Shop...")
-            ok, _ = hum.click_box(lobby_box_scr, button_key="lobby_shop")
-            if not ok:
-                return None
+            for attempt in range(2):
+                lobby_box_px = analysis.lobby_shop_box or self.vision.get_fallback_box(
+                    frame.content_bgr, "lobby_shop"
+                )
+                lobby_box_scr = frame.content_box_to_screen_box(lobby_box_px)
+                if attempt == 0:
+                    self._log("🏪 Đang ở Lobby — tự động bấm chính giữa nút Secret Shop...")
+                else:
+                    self._log("🔁 Vẫn đang ở Lobby — thử bấm lại chính giữa nút Secret Shop (lần 2/2)...")
+                ok, _ = hum.click_box(lobby_box_scr, button_key="lobby_shop", click_center=True)
+                if not ok:
+                    return None
 
-            # Wait up to 6s for Secret Shop to load
-            for _ in range(10):
-                if not hum.sleep(0.50, 0.70):
-                    return None
-                frame = self._capture_fresh(config.window_query)
-                if frame is None:
-                    return None
-                check = self.vision.detect_screen_state(frame.content_bgr)
-                if check.state == "secret_shop":
-                    self._log("✅ Đã vào Secret Shop thành công!")
-                    hum.sleep(0.35, 0.65)
-                    return self._capture_fresh(config.window_query)
+                # Wait up to ~3.5s per attempt for Secret Shop to load
+                for _ in range(6):
+                    if not hum.sleep(0.45, 0.65):
+                        return None
+                    frame = self._capture_fresh(config.window_query)
+                    if frame is None:
+                        return None
+                    check = self.vision.detect_screen_state(frame.content_bgr)
+                    if check.state == "secret_shop":
+                        self._log("✅ Đã vào Secret Shop thành công!")
+                        hum.sleep(0.35, 0.65)
+                        return self._capture_fresh(config.window_query)
+                    analysis = check
+
+                if analysis.state != "lobby":
+                    break
 
             self._log("❌ Đã bấm Secret Shop ở Lobby nhưng chưa thấy màn hình Secret Shop hiện ra.")
             return None

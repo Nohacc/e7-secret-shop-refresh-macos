@@ -275,9 +275,17 @@ class Humanizer:
         button_key: str = "generic",
         margin_x_ratio: float = 0.08,
         margin_y_ratio: float = 0.14,
+        click_center: bool = False,
     ) -> Tuple[bool, Tuple[float, float]]:
-        """Move to a wide-spread random point inside box and perform a natural press-hold-release click."""
-        tx, ty = self.sample_point_in_box(box, button_key, margin_x_ratio, margin_y_ratio)
+        """
+        Move to a target point inside box and perform a natural press-hold-release click.
+        When click_center=True, clicks the exact center of box (no random spread).
+        """
+        if click_center:
+            x1, y1, x2, y2 = box
+            tx, ty = (x1 + x2) * 0.5, (y1 + y2) * 0.5
+        else:
+            tx, ty = self.sample_point_in_box(box, button_key, margin_x_ratio, margin_y_ratio)
         if not self.move_to(tx, ty):
             return False, (tx, ty)
 

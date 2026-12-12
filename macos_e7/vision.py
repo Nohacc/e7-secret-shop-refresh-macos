@@ -574,7 +574,20 @@ class VisionEngine:
             draw_safe_zone(analysis.refresh_box, (0, 220, 0), f"Refresh (random zone {int(click_spread*100)}%)")
 
         if analysis.lobby_shop_box is not None:
-            draw_safe_zone(analysis.lobby_shop_box, (255, 200, 0), "Lobby Secret Shop")
+            lx1, ly1, lx2, ly2 = analysis.lobby_shop_box
+            lcx, lcy = (lx1 + lx2) // 2, (ly1 + ly2) // 2
+            cv2.rectangle(vis, (lx1, ly1), (lx2, ly2), (255, 200, 0), 3)
+            cv2.drawMarker(vis, (lcx, lcy), (0, 255, 255), cv2.MARKER_CROSS, 20, 2)
+            cv2.putText(
+                vis,
+                "Lobby Secret Shop (exact center)",
+                (lx1, max(24, ly1 - 10)),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.75,
+                (255, 200, 0),
+                2,
+                cv2.LINE_AA,
+            )
 
         # Draw safe scroll zone when in secret shop
         if analysis.state == "secret_shop":
